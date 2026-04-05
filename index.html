@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Tiếng Anh Qua Bài Giảng - Thiết Kế Cuộc Đời</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f7f3e9;
+            color: #3e3a35;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 6px solid #8e9e7b;
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            color: #4a5c3e;
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .source {
+            text-align: center;
+            font-style: italic;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+
+        .section-title {
+            font-family: 'Lora', serif;
+            font-size: 1.3em;
+            color: #c0392b;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 8px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .text-content {
+            font-size: 1.1em;
+            text-align: justify;
+            background-color: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #bdc3c7;
+        }
+
+        /* Nút Toggle */
+        .btn-toggle {
+            display: block;
+            width: 100%;
+            background-color: #8e9e7b;
+            color: white;
+            border: none;
+            padding: 15px;
+            margin: 20px 0 10px 0;
+            font-size: 1.1em;
+            font-weight: bold;
+            font-family: 'Nunito', sans-serif;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-align: left;
+            position: relative;
+        }
+
+        .btn-toggle:hover {
+            background-color: #6d7b5d;
+        }
+
+        .btn-toggle::after {
+            content: '▼';
+            position: absolute;
+            right: 20px;
+            font-size: 0.8em;
+            transition: transform 0.3s;
+        }
+
+        .btn-toggle.active {
+            background-color: #c0392b;
+        }
+
+        .btn-toggle.active::after {
+            transform: rotate(180deg);
+        }
+
+        /* Nút Phát Âm (Loa) */
+        .btn-speak {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2em;
+            margin-right: 8px;
+            padding: 0;
+            transition: transform 0.2s ease;
+            vertical-align: middle;
+        }
+
+        .btn-speak:hover {
+            transform: scale(1.2);
+        }
+
+        .btn-speak:active {
+            transform: scale(0.9);
+        }
+
+        /* Phần nội dung ẩn */
+        .hidden-content {
+            display: none;
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.4s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .vocab-list, .grammar-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .vocab-list li, .grammar-list li {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ecf0f1;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .vocab-list li:last-child, .grammar-list li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .vocab-content {
+            flex-grow: 1;
+        }
+
+        .vocab-word {
+            font-weight: bold;
+            color: #2980b9;
+            font-size: 1.1em;
+        }
+
+        .vocab-ipa {
+            color: #d35400; 
+            font-family: 'Arial', sans-serif; 
+            margin: 0 6px;
+            font-size: 1.05em;
+        }
+
+        .vocab-type {
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        .grammar-structure {
+            font-weight: bold;
+            color: #8e44ad;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .example-box {
+            background-color: #f1f8e9;
+            padding: 12px 15px;
+            border-left: 3px solid #8bc34a;
+            margin-top: 8px;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.95em;
+        }
+        
+        .example-en {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .example-vi {
+            color: #555;
+            font-style: italic;
+            display: block;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Thiết Kế Cuộc Đời: Sức Khỏe và Sắc Đẹp</h1>
+    <div class="source">(Trích bài giảng: “Sức mạnh của đạo lý” – TT.TS. Thích Chân Quang – Từ phút 27:15-30:44)</div>
+
+    <div class="section-title">Nội dung Tiếng Việt</div>
+    <div class="text-content">
+        “Nói tôi giàu có, tôi khỏe mạnh mà sao không ai thương tôi, tại vì bây giờ, mình thiết kế gương mặt mình là xấu, cần mạnh chứ không cần đẹp, lúc đó có ông thần ổng hiện ra, tại kiếp trước ngươi ở cái chùa, ngươi nói là ngươi chọn khỏe mạnh chứ không chọn đẹp, thì bây giờ rồi than gì nữa, phải không ạ.<br><br>
+        Cho nên là bây giờ, mình thiết kế mình khá giả rồi, giàu rồi, thì kiếp sau sẽ được giàu sang, khá giả. Bây giờ bắt đầu tiếp tục ta chọn tiếp, khỏe mạnh và đẹp trai, chọn cái nào? Cả hai hả? Bây giờ ai chọn một trong hai, giơ tay lên. Ai chọn cả hai? Vậy ta thiết kế cuộc đời của mình là vừa khỏe mạnh, vừa đẹp, phải không ạ? Hơi bị khôn, thì phải cực hơn một chút, vì ta buộc ta phải gieo nhân, gieo phước, nhiều hơn một chút, đúng không ạ.<br><br>
+        Nếu mà gieo ít thì mình chỉ chọn được một trong hai, hoặc khỏe mạnh, hoặc đẹp trai, còn bây giờ muốn cả hai, mà hầu hết đều là cả hai thì ta phải gieo phước nhiều hơn một chút, tinh tế hơn một chút, khéo léo hơn, sâu sắc hơn. Tại vì nếu như để được cho khỏe mạnh á, thì ta sẽ làm những điều này: lấy cái sức lao động tay chân ra mà mình công quả, giúp làng, giúp xóm, giúp chùa, giúp người, lấy cái sức khỏe này ra, đừng sát sinh, đừng hại vật, đừng đánh ai, rồi thấy bệnh mình thương yêu, mình giúp đỡ, đó là cái phước về sức khỏe.<br><br>
+        Còn muốn đẹp, khó hơn rất nhiều, cho nên trên cuộc đời này, người khỏe mạnh thì nhiều mà người đẹp rất ít. Người Nha Trang mình đẹp hay xấu? Tại sao vậy? Vì gieo cái phước mà để được gương mặt đẹp nó khó, nó tinh tế hơn. Tinh tế hơn là chỗ này, ví dụ đầu tiên trong ý nghĩ của mình, ý nghĩ của mình thường hay hiền lành, thương người, là một yếu tố để đẹp, cái này là điều bí mật trong tâm. Những người nào thẳm sâu trong tâm, mình hay thương người, hiền lành, thì mình được cái căn bản để có sắc đẹp.<br><br>
+        Cái thứ hai là lời nói, là khi thường mình nói với ai, mình nói cái lời cẩn thận, trau chuốt, lịch sự, lễ độ. Nhớ nha, lời nói lễ độ, lễ phép là cái nhân để đẹp, hôm nay mới nghe chuyện này phải không ạ, nào giờ tưởng cúng hoa cho Phật là đẹp, không có đâu, vì hoa tàn, sắc đẹp mình cũng tàn theo. Nhưng cái lời nói lễ độ, làm cho ta được gương mặt đẹp, đặc biệt như vậy.”
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('english-translation')">📖 Hiển thị Bản dịch Tiếng Anh (English Translation)</button>
+    <div id="english-translation" class="hidden-content">
+        <div class="text-content" style="border-left-color: #3498db; font-family: 'Lora', serif; font-size: 1.15em;">
+            "Saying 'I am rich, I am healthy, but why doesn't anyone love me?' Because right now, you designed your face to be ugly; you wanted to be strong, not beautiful. At that time, a deity appeared and said, 'Because in your previous life at the temple, you said you chose to be healthy rather than beautiful, so what are you complaining about now?' Right?<br><br>
+            Therefore, now, we have designed ourselves to be well-off and rich, so in the next life, we will be wealthy and prosperous. Now we continue to choose: healthy or handsome? Which one do you choose? Both? Now, who chooses one of the two, raise your hand. Who chooses both? So we design our lives to be both healthy and beautiful, right? A bit smart (greedy), so we have to work a bit harder, because we are forced to sow more causes, sow more blessings. Right?<br><br>
+            If we sow a little, we can only choose one of the two, either healthy or handsome. But now, wanting both—and almost everyone wants both—we must sow a bit more blessings, be a bit more subtle, more skillful, deeper. Because if you want to be healthy, you will do these things: use your physical labor to volunteer, help the village, help the neighborhood, help the temple, help people; use this health, do not kill or harm animals, do not hit anyone, and when seeing sick people, love and help them. That is the blessing for health.<br><br>
+            But wanting to be beautiful is much more difficult. Therefore, in this world, there are many healthy people but very few beautiful people. Are people in Nha Trang beautiful or ugly? Why is that? Because sowing the blessings to get a beautiful face is difficult; it is more subtle. It is subtle in this way: for example, first, in your thoughts, your thoughts are usually gentle and compassionate towards others, which is a factor for beauty. This is a secret in the mind. Anyone who, deep in their heart, often loves others and is gentle, has the foundation for beauty.<br><br>
+            Second is speech: when you usually speak to someone, you speak carefully, polished, politely, and respectfully. Remember, polite and respectful speech is the cause for beauty. You are just hearing this today, right? Until now, you thought offering flowers to the Buddha makes you beautiful. Not at all, because flowers fade, and your beauty will fade along with them. But respectful speech gives us a beautiful face, specifically like that."
+        </div>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('vocabulary')">📝 Hiển thị Từ vựng (Vocabulary & Pronunciation)</button>
+    <div id="vocabulary" class="hidden-content">
+        <ul class="vocab-list">
+            <li>
+                <button class="btn-speak" onclick="speakText('Deity')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Deity</span> <span class="vocab-ipa">/ˈdiːəti/</span> <span class="vocab-type">(n)</span>: Vị thần.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Prosperous')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Prosperous</span> <span class="vocab-ipa">/ˈprɑːspərəs/</span> <span class="vocab-type">(adj)</span>: Khá giả, thịnh vượng.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Subtle')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Subtle</span> <span class="vocab-ipa">/ˈsʌtl/</span> <span class="vocab-type">(adj)</span>: Tinh tế, tế nhị.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Physical labor')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Physical labor</span> <span class="vocab-ipa">/ˈfɪzɪkl ˈleɪbər/</span> <span class="vocab-type">(n phrase)</span>: Sức lao động tay chân.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Volunteer')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Volunteer</span> <span class="vocab-ipa">/ˌvɑːlənˈtɪr/</span> <span class="vocab-type">(v/n)</span>: Làm công quả, tình nguyện.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Compassionate')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Compassionate</span> <span class="vocab-ipa">/kəmˈpæʃənət/</span> <span class="vocab-type">(adj)</span>: Thương người, từ bi.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Foundation')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Foundation</span> <span class="vocab-ipa">/faʊnˈdeɪʃn/</span> <span class="vocab-type">(n)</span>: Nền tảng, căn bản.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Polished')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Polished</span> <span class="vocab-ipa">/ˈpɑːlɪʃt/</span> <span class="vocab-type">(adj)</span>: Trau chuốt, bóng bẩy.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Respectful')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Respectful</span> <span class="vocab-ipa">/rɪˈspektfl/</span> <span class="vocab-type">(adj)</span>: Lễ độ, tôn trọng.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Fade')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Fade</span> <span class="vocab-ipa">/feɪd/</span> <span class="vocab-type">(v)</span>: Tàn phai, phai nhạt.
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('grammar')">🌿 Hiển thị Cấu trúc & Ví dụ (Theme: Learning & Study)</button>
+    <div id="grammar" class="hidden-content">
+        <ul class="grammar-list">
+            <li>
+                <span class="grammar-structure">1. Rather than + Verb / Noun</span>
+                <em>Thay vì / Hơn là (Dùng để chỉ sự ưu tiên lựa chọn).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('The student chose to study in the library rather than stay in his noisy dorm room.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">The student chose to study in the library rather than stay in his noisy dorm room.</span><br>
+                    <span class="example-vi">Dịch: Cậu sinh viên chọn học ở thư viện thay vì ở lại căn phòng ký túc xá ồn ào.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">2. Force somebody to do something</span>
+                <em>Buộc ai đó phải làm gì.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('The strict deadline forced the researchers to work overnight to complete their project.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">The strict deadline forced the researchers to work overnight to complete their project.</span><br>
+                    <span class="example-vi">Dịch: Hạn chót nghiêm ngặt đã buộc các nhà nghiên cứu phải làm việc thâu đêm để hoàn thành dự án.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">3. A specific factor for + Noun / V-ing</span>
+                <em>Một yếu tố cụ thể để / cho...</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('Consistent revision is a specific factor for achieving high scores in vocabulary tests.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Consistent revision is a specific factor for achieving high scores in vocabulary tests.</span><br>
+                    <span class="example-vi">Dịch: Việc ôn tập kiên trì là một yếu tố cụ thể để đạt điểm cao trong các bài kiểm tra từ vựng.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">4. Not at all</span>
+                <em>Hoàn toàn không / Không hề.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('The math exam was not at all as difficult as they had expected.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">The math exam was not at all as difficult as they had expected.</span><br>
+                    <span class="example-vi">Dịch: Bài thi toán hoàn toàn không khó như họ đã dự đoán.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">5. Along with + Noun</span>
+                <em>Cùng với...</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('She submitted her final thesis along with all the necessary reference documents.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">She submitted her final thesis along with all the necessary reference documents.</span><br>
+                    <span class="example-vi">Dịch: Cô ấy đã nộp luận văn cuối kỳ cùng với tất cả các tài liệu tham khảo cần thiết.</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+    // Hàm ẩn/hiện nội dung
+    function toggleSection(sectionId) {
+        var content = document.getElementById(sectionId);
+        var btn = event.currentTarget;
+
+        if (content.style.display === "block") {
+            content.style.display = "none";
+            btn.classList.remove("active");
+        } else {
+            content.style.display = "block";
+            btn.classList.add("active");
+        }
+    }
+
+    // Hàm phát âm tiếng Anh sử dụng Web Speech API
+    function speakText(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            
+            var msg = new SpeechSynthesisUtterance();
+            msg.text = text;
+            msg.lang = 'en-US'; 
+            msg.rate = 0.9; 
+            msg.pitch = 1; 
+            
+            window.speechSynthesis.speak(msg);
+        } else {
+            alert("Rất tiếc, trình duyệt của bạn không hỗ trợ tính năng phát âm (Web Speech API). Hãy thử dùng Google Chrome hoặc Safari nhé!");
+        }
+    }
+</script>
+
+</body>
+</html>
